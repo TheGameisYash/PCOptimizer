@@ -1,0 +1,343 @@
+﻿<UserControl x:Class="PCOptimizer.App.Views.DiskCleanerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<Grid Margin="30,20,30,30">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+
+			<!-- 🧹 HEADER -->
+			<Grid Grid.Row="0" Margin="0,0,0,30">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+
+				<StackPanel Grid.Column="0">
+					<TextBlock FontSize="42" FontWeight="Black">
+						<TextBlock.Foreground>
+							<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+								<GradientStop Color="#4ECDC4" Offset="0"/>
+								<GradientStop Color="#44A08D" Offset="1"/>
+							</LinearGradientBrush>
+						</TextBlock.Foreground>
+						<TextBlock.Effect>
+							<DropShadowEffect Color="#4ECDC4" BlurRadius="20" ShadowDepth="0"/>
+						</TextBlock.Effect>
+						DISK CLEANER
+					</TextBlock>
+					<TextBlock Text="🧹 Deep clean junk files and free up disk space"
+                               Foreground="#999999"
+                               FontSize="16"
+                               Margin="0,8,0,0"/>
+				</StackPanel>
+
+				<!-- PRO Badge -->
+				<Border Grid.Column="1"
+                        CornerRadius="12"
+                        Padding="15,10"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding ProBadgeVisibility}">
+					<Border.Background>
+						<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+							<GradientStop Color="#FFD700" Offset="0"/>
+							<GradientStop Color="#FFA500" Offset="1"/>
+						</LinearGradientBrush>
+					</Border.Background>
+					<Border.Effect>
+						<DropShadowEffect Color="#FFD700" BlurRadius="20" ShadowDepth="0"/>
+					</Border.Effect>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock Text="⭐" FontSize="18" Margin="0,0,8,0"/>
+						<TextBlock Text="PRO" FontSize="16" FontWeight="Black" Foreground="#1A1A1A"/>
+					</StackPanel>
+				</Border>
+			</Grid>
+
+			<!-- 💿 DISK SPACE OVERVIEW - ALL DRIVES -->
+			<Border Grid.Row="1" Style="{StaticResource TileStyle}" Margin="0,0,0,25">
+				<StackPanel>
+					<TextBlock Text="💿 Disk Space Overview"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="0,0,0,30"/>
+
+					<!-- ✅ DYNAMIC DRIVES LIST -->
+					<ItemsControl ItemsSource="{Binding Drives}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid Margin="0,0,0,20">
+									<Grid.RowDefinitions>
+										<RowDefinition Height="Auto"/>
+										<RowDefinition Height="Auto"/>
+									</Grid.RowDefinitions>
+
+									<!-- Drive Info Header -->
+									<Grid Grid.Row="0" Margin="0,0,0,10">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="Auto"/>
+											<ColumnDefinition Width="*"/>
+											<ColumnDefinition Width="Auto"/>
+										</Grid.ColumnDefinitions>
+
+										<!-- Drive Icon -->
+										<Border Grid.Column="0"
+                                                Width="40"
+                                                Height="40"
+                                                CornerRadius="8"
+                                                Margin="0,0,15,0">
+											<Border.Background>
+												<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+													<GradientStop Color="#4ECDC4" Offset="0"/>
+													<GradientStop Color="#44A08D" Offset="1"/>
+												</LinearGradientBrush>
+											</Border.Background>
+											<TextBlock Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       FontWeight="Bold"
+                                                       Foreground="White"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+										</Border>
+
+										<!-- Drive Name & Type -->
+										<StackPanel Grid.Column="1" VerticalAlignment="Center">
+											<TextBlock FontSize="16" FontWeight="SemiBold" Foreground="White">
+												<Run Text="{Binding Name}"/>
+												<Run Text=" (" Foreground="#999999"/>
+												<Run Text="{Binding DriveType}" Foreground="#999999"/>
+												<Run Text=")" Foreground="#999999"/>
+											</TextBlock>
+										</StackPanel>
+
+										<!-- Drive Stats -->
+										<TextBlock Grid.Column="2"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="14"
+                                                   Foreground="#999999">
+											<Run Text="Used: "/>
+											<Run Text="{Binding UsedSpace}" Foreground="#FF6B6B" FontWeight="Bold"/>
+											<Run Text=" / "/>
+											<Run Text="{Binding TotalSize}"/>
+											<Run Text="  •  Free: "/>
+											<Run Text="{Binding FreeSpace}" Foreground="#00C896" FontWeight="Bold"/>
+										</TextBlock>
+									</Grid>
+
+									<!-- Progress Bar -->
+									<Border Grid.Row="1"
+                                            Height="12"
+                                            Background="#2C2D3A"
+                                            CornerRadius="6">
+										<ProgressBar Value="{Binding UsedPercentage}"
+                                                     Maximum="100"
+                                                     Height="12"
+                                                     BorderThickness="0"
+                                                     Background="Transparent">
+											<ProgressBar.Foreground>
+												<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+													<GradientStop Color="#4ECDC4" Offset="0"/>
+													<GradientStop Color="#44A08D" Offset="1"/>
+												</LinearGradientBrush>
+											</ProgressBar.Foreground>
+											<ProgressBar.Style>
+												<Style TargetType="ProgressBar">
+													<Setter Property="Template">
+														<Setter.Value>
+															<ControlTemplate TargetType="ProgressBar">
+																<Grid>
+																	<Border x:Name="PART_Track"
+                                                                            Background="Transparent"
+                                                                            CornerRadius="6"/>
+																	<Border x:Name="PART_Indicator"
+                                                                            Background="{TemplateBinding Foreground}"
+                                                                            HorizontalAlignment="Left"
+                                                                            CornerRadius="6"/>
+																</Grid>
+															</ControlTemplate>
+														</Setter.Value>
+													</Setter>
+												</Style>
+											</ProgressBar.Style>
+										</ProgressBar>
+									</Border>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</StackPanel>
+			</Border>
+
+			<!-- 🗑️ JUNK FILES FOUND -->
+			<Border Grid.Row="2" Style="{StaticResource TileStyle}" Margin="0,0,0,25">
+				<StackPanel>
+					<Grid Margin="0,0,0,20">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*"/>
+							<ColumnDefinition Width="Auto"/>
+						</Grid.ColumnDefinitions>
+
+						<TextBlock Grid.Column="0" FontSize="24" FontWeight="Bold" Foreground="White">
+							<Run Text="🗑️ Junk Files Found"/>
+						</TextBlock>
+
+						<TextBlock Grid.Column="1" VerticalAlignment="Center">
+							<Run Text="Total: " Foreground="#999999" FontSize="16"/>
+							<Run Text="{Binding TotalJunkSizeText}" FontSize="20" FontWeight="Bold">
+								<Run.Foreground>
+									<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+										<GradientStop Color="#4ECDC4" Offset="0"/>
+										<GradientStop Color="#44A08D" Offset="1"/>
+									</LinearGradientBrush>
+								</Run.Foreground>
+							</Run>
+						</TextBlock>
+					</Grid>
+
+					<!-- ✅ DYNAMIC JUNK CATEGORIES -->
+					<ItemsControl ItemsSource="{Binding JunkCategories}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Border Background="#1C1C1E" CornerRadius="10" Padding="20" Margin="0,0,0,12">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="40"/>
+											<ColumnDefinition Width="*"/>
+											<ColumnDefinition Width="Auto"/>
+										</Grid.ColumnDefinitions>
+
+										<CheckBox Grid.Column="0"
+                                                  IsChecked="{Binding IsSelected}"
+                                                  Style="{StaticResource ModernCheckBox}"
+                                                  VerticalAlignment="Center"/>
+
+										<StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+											<TextBlock Text="{Binding Name}"
+                                                       FontSize="15"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="White"/>
+											<TextBlock Text="System and application files"
+                                                       FontSize="12"
+                                                       Foreground="#999999"
+                                                       Margin="0,2,0,0"/>
+										</StackPanel>
+
+										<TextBlock Grid.Column="2"
+                                                   Text="{Binding SizeFormatted}"
+                                                   FontSize="16"
+                                                   FontWeight="Bold"
+                                                   Foreground="#FF6B6B"
+                                                   VerticalAlignment="Center"/>
+									</Grid>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+					<!-- ✅ Empty State (Shows when JunkCategories.Count = 0) -->
+					<Border Background="#1C1C1E"
+                            CornerRadius="10"
+                            Padding="40"
+                            Margin="0,20,0,0"
+                            Visibility="{Binding JunkCategories.Count, Converter={StaticResource CountToVisibilityConverter}}">
+						<StackPanel HorizontalAlignment="Center">
+							<TextBlock Text="🔍" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+							<TextBlock Text="No junk files scanned yet"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#999999"
+                                       HorizontalAlignment="Center"/>
+							<TextBlock Text="Click 'SCAN' to analyze your disk and find junk files"
+                                       FontSize="13"
+                                       Foreground="#666666"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0"/>
+						</StackPanel>
+					</Border>
+				</StackPanel>
+			</Border>
+
+			<!-- 🚀 ACTION BUTTONS -->
+			<UniformGrid Grid.Row="3" Rows="1" Columns="3">
+				<!-- Scan Button -->
+				<Button Command="{Binding ScanCommand}"
+                        Margin="0,0,10,0"
+                        Height="70"
+                        IsEnabled="{Binding IsScanning, Converter={StaticResource InverseBoolConverter}}">
+					<Button.Style>
+						<Style TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+							<Setter Property="Background">
+								<Setter.Value>
+									<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+										<GradientStop Color="#6C5CE7" Offset="0"/>
+										<GradientStop Color="#00FFFF" Offset="1"/>
+									</LinearGradientBrush>
+								</Setter.Value>
+							</Setter>
+						</Style>
+					</Button.Style>
+					<StackPanel>
+						<TextBlock Text="🔍" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+						<TextBlock Text="SCAN" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+						<TextBlock Text="Find junk files" FontSize="10" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+					</StackPanel>
+				</Button>
+
+				<!-- Clean Button -->
+				<Button Command="{Binding CleanCommand}"
+                        Margin="5,0"
+                        Height="70"
+                        IsEnabled="{Binding IsCleaning, Converter={StaticResource InverseBoolConverter}}">
+					<Button.Style>
+						<Style TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+							<Setter Property="Background">
+								<Setter.Value>
+									<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+										<GradientStop Color="#00C896" Offset="0"/>
+										<GradientStop Color="#00FFFF" Offset="1"/>
+									</LinearGradientBrush>
+								</Setter.Value>
+							</Setter>
+						</Style>
+					</Button.Style>
+					<StackPanel>
+						<TextBlock Text="🧹" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+						<TextBlock Text="CLEAN" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+						<TextBlock Text="Delete selected" FontSize="10" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+					</StackPanel>
+				</Button>
+
+				<!-- Empty Recycle Bin Button -->
+				<Button Command="{Binding EmptyRecycleBinCommand}"
+                        Margin="10,0,0,0"
+                        Height="70">
+					<Button.Style>
+						<Style TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+							<Setter Property="Background">
+								<Setter.Value>
+									<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+										<GradientStop Color="#FF6B6B" Offset="0"/>
+										<GradientStop Color="#FFD93D" Offset="1"/>
+									</LinearGradientBrush>
+								</Setter.Value>
+							</Setter>
+						</Style>
+					</Button.Style>
+					<StackPanel>
+						<TextBlock Text="🗑️" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+						<TextBlock Text="EMPTY BIN" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+						<TextBlock Text="Clear recycle bin" FontSize="10" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+					</StackPanel>
+				</Button>
+			</UniformGrid>
+
+		</Grid>
+	</ScrollViewer>
+</UserControl>

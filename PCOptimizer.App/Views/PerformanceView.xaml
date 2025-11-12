@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="PCOptimizer.App.Views.PerformanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="Performance Monitor" FontSize="36" FontWeight="Bold" Foreground="#E8EAED"/>
+            <TextBlock Text="Real-time system performance tracking" FontSize="14" Foreground="#9AA0B4" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource TileStyle}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="📊" FontSize="80" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                <TextBlock Text="Performance Monitoring" FontSize="24" FontWeight="Bold" Foreground="#E8EAED" HorizontalAlignment="Center"/>
+                <TextBlock Text="Feature coming soon" FontSize="14" Foreground="#9AA0B4" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

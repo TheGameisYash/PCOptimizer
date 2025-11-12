@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="PCOptimizer.App.Views.SystemInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<StackPanel Grid.Row="0" Margin="0,0,0,25">
+			<TextBlock Text="System Information" FontSize="36" FontWeight="Bold" Foreground="#E8EAED"/>
+			<TextBlock Text="Complete hardware and software specifications" FontSize="14" Foreground="#9AA0B4" Margin="0,8,0,0"/>
+		</StackPanel>
+
+		<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+			<StackPanel>
+				<!-- Row 1: CPU and GPU -->
+				<Grid Margin="0,0,0,20">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+
+					<Border Grid.Column="0" Style="{StaticResource TileStyle}" Margin="0,0,10,0">
+						<StackPanel>
+							<Border Background="#6C5CE740" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="💻" FontSize="44"/>
+							</Border>
+							<TextBlock Text="PROCESSOR" FontSize="13" Foreground="#6C5CE7" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding CpuInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+
+					<Border Grid.Column="1" Style="{StaticResource TileStyle}" Margin="10,0,0,0">
+						<StackPanel>
+							<Border Background="#00D9A540" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="🎮" FontSize="44"/>
+							</Border>
+							<TextBlock Text="GRAPHICS CARD" FontSize="13" Foreground="#00D9A5" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding GpuInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+				</Grid>
+
+				<!-- Row 2: RAM and Storage -->
+				<Grid Margin="0,0,0,20">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+
+					<Border Grid.Column="0" Style="{StaticResource TileStyle}" Margin="0,0,10,0">
+						<StackPanel>
+							<Border Background="#A855F740" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="🧠" FontSize="44"/>
+							</Border>
+							<TextBlock Text="MEMORY" FontSize="13" Foreground="#A855F7" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding RamInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+
+					<Border Grid.Column="1" Style="{StaticResource TileStyle}" Margin="10,0,0,0">
+						<StackPanel>
+							<Border Background="#F59E0B40" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="💾" FontSize="44"/>
+							</Border>
+							<TextBlock Text="STORAGE" FontSize="13" Foreground="#F59E0B" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding DiskInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+				</Grid>
+
+				<!-- Row 3: OS and Motherboard -->
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+
+					<Border Grid.Column="0" Style="{StaticResource TileStyle}" Margin="0,0,10,0">
+						<StackPanel>
+							<Border Background="#3B82F640" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="🖥️" FontSize="44"/>
+							</Border>
+							<TextBlock Text="OPERATING SYSTEM" FontSize="13" Foreground="#3B82F6" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding OsInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+
+					<Border Grid.Column="1" Style="{StaticResource TileStyle}" Margin="10,0,0,0">
+						<StackPanel>
+							<Border Background="#EF444440" CornerRadius="15" Padding="18" Width="80" Height="80" HorizontalAlignment="Left" Margin="0,0,0,20">
+								<TextBlock Text="⚡" FontSize="44"/>
+							</Border>
+							<TextBlock Text="MOTHERBOARD" FontSize="13" Foreground="#EF4444" FontWeight="Bold" Margin="0,0,0,12"/>
+							<TextBlock Text="{Binding MotherboardInfo}" FontSize="16" Foreground="#E8EAED" TextWrapping="Wrap" LineHeight="24" FontWeight="SemiBold"/>
+						</StackPanel>
+					</Border>
+				</Grid>
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</UserControl>

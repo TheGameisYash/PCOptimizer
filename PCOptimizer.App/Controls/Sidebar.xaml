@@ -1,0 +1,291 @@
+﻿<UserControl x:Class="PCOptimizer.App.Controls.Sidebar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <!-- Navigation Button Style -->
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#AAAAAA"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0" Opacity="0.15">
+                                <GradientStop Color="#6C5CE7" Offset="0"/>
+                                <GradientStop Color="#00FFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border CornerRadius="15,0,0,15">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.3">
+                <GradientStop Color="#6C5CE7" Offset="0"/>
+                <GradientStop Color="#0F0F23" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Padding="20,25,20,20">
+                <StackPanel>
+                    <TextBlock FontSize="32" FontWeight="Black">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#6C5CE7" Offset="0"/>
+                                <GradientStop Color="#00FFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#6C5CE7" BlurRadius="20" ShadowDepth="0"/>
+                        </TextBlock.Effect>
+                        PC OPTIMIZER
+                    </TextBlock>
+
+                    <TextBlock Text="PRO EDITION • 2025"
+                               Foreground="#999999"
+                               FontSize="9"
+                               FontWeight="Bold"
+                               Margin="0,5,0,15"/>
+
+                    <!-- PRO Badge -->
+                    <Border CornerRadius="8" Padding="10,5" HorizontalAlignment="Left"
+                            Visibility="{Binding IsProActive, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FFD700" Offset="0"/>
+                                <GradientStop Color="#FFA500" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFD700" BlurRadius="15" ShadowDepth="0"/>
+                        </Border.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⭐" FontSize="11" Margin="0,0,5,0"/>
+                            <TextBlock Text="PRO ACTIVE" FontSize="10" FontWeight="Black" Foreground="#1A1A1A"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Navigation -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10,10,10,20">
+
+                    <!-- Dashboard -->
+                    <Button Command="{Binding NavigateDashboardCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Rectangle Height="1" Fill="#333333" Margin="10,15" Opacity="0.3"/>
+                    <TextBlock Text="PRO FEATURES" Foreground="#666666" FontSize="10" FontWeight="Bold" Margin="15,10,0,10"/>
+
+                    <!-- Game Booster -->
+                    <Button Command="{Binding NavigateGameBoosterCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🎮" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Game Booster" VerticalAlignment="Center"/>
+                            <Border Background="#FFD700" CornerRadius="3" Padding="4,2" Margin="8,0,0,0">
+                                <TextBlock Text="PRO" FontSize="8" FontWeight="Black" Foreground="#1A1A1A"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Memory Optimizer -->
+                    <Button Command="{Binding NavigateMemoryCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="💾" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Memory Optimizer" VerticalAlignment="Center"/>
+                            <Border Background="#FFD700" CornerRadius="3" Padding="4,2" Margin="8,0,0,0">
+                                <TextBlock Text="PRO" FontSize="8" FontWeight="Black" Foreground="#1A1A1A"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Disk Cleaner -->
+                    <Button Command="{Binding NavigateDiskCleanerCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🧹" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Disk Cleaner" VerticalAlignment="Center"/>
+                            <Border Background="#FFD700" CornerRadius="3" Padding="4,2" Margin="8,0,0,0">
+                                <TextBlock Text="PRO" FontSize="8" FontWeight="Black" Foreground="#1A1A1A"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <Rectangle Height="1" Fill="#333333" Margin="10,15" Opacity="0.3"/>
+                    <TextBlock Text="FREE TOOLS" Foreground="#666666" FontSize="10" FontWeight="Bold" Margin="15,10,0,10"/>
+
+                    <!-- Startup Manager -->
+                    <Button Command="{Binding NavigateStartupCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🚀" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Startup Manager" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Services -->
+                    <Button Command="{Binding NavigateServicesCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙️" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Services" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- System Info -->
+                    <Button Command="{Binding NavigateSystemInfoCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ℹ️" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="System Info" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Network -->
+                    <Button Command="{Binding NavigateNetworkCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🌐" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Network" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Rectangle Height="1" Fill="#333333" Margin="10,15" Opacity="0.3"/>
+
+                    <!-- License -->
+                    <Button Command="{Binding NavigateLicenseCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔑" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="License" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Settings -->
+                    <Button Command="{Binding NavigateSettingsCommand}" Style="{StaticResource NavButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙️" FontSize="18" Margin="0,0,12,0"/>
+                            <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Padding="15,15">
+                <StackPanel>
+                    <!-- Window Controls -->
+                    <UniformGrid Rows="1" Columns="3" Margin="0,0,0,10">
+                        <Button Content="—" Width="40" Height="40" Click="MinimizeButton_Click" Margin="0,0,5,0">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="#333333"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#444444"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button Content="▢" Width="40" Height="40" Click="MaximizeButton_Click" Margin="5,0">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="#333333"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#444444"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button Content="✕" Width="40" Height="40" Click="CloseButton_Click" Margin="5,0,0,0">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="#FF3B30"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#FF6259"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </UniformGrid>
+
+                    <TextBlock Text="v2.0.0 • 2025" Foreground="#555555" FontSize="10" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

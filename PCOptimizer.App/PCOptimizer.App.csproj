@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+		<PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+		<PackageReference Include="MahApps.Metro" Version="3.0.0-rc0529" />
+		<PackageReference Include="MaterialDesignThemes" Version="5.3.1-ci1176" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+		<PackageReference Include="Squirrel.Windows" Version="2.0.1" GeneratePathProperty="true" />
+	</ItemGroup>
+
+	<!-- Workaround for .NET 8 compatibility -->
+	<ItemGroup>
+		<Reference Include="$(PkgSquirrel_Windows)\lib\Net45\Squirrel.dll" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\PCOptimizer.Core\PCOptimizer.Core.csproj" />
+		<ProjectReference Include="..\PCOptimizer.License\PCOptimizer.License.csproj" />
+		<ProjectReference Include="..\PCOptimizer.Shared\PCOptimizer.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Styles\" />
+	</ItemGroup>
+
+</Project>

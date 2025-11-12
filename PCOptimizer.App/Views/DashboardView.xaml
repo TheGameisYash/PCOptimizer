@@ -1,0 +1,285 @@
+﻿<UserControl x:Class="PCOptimizer.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="30,20,30,30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 💎 HEADER -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <TextBlock FontSize="42" FontWeight="Black">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#6C5CE7" Offset="0"/>
+                            <GradientStop Color="#00FFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#6C5CE7" BlurRadius="20" ShadowDepth="0"/>
+                    </TextBlock.Effect>
+                    SYSTEM DASHBOARD
+                </TextBlock>
+                <TextBlock Text="⚡ Real-time Performance Monitoring"
+                           Foreground="#999999"
+                           FontSize="16"
+                           Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <!-- 📊 SYSTEM STATS CARDS -->
+            <Grid Grid.Row="1" Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 🖥️ CPU CARD -->
+                <Border Grid.Column="0" Style="{StaticResource TileStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="🖥️" FontSize="28" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="CPU" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding CpuName}" 
+                                           Foreground="#888888" 
+                                           FontSize="11" 
+                                           TextTrimming="CharacterEllipsis"
+                                           MaxWidth="200"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Progress Ring -->
+                        <Grid Height="120" Margin="0,10,0,15">
+                            <Ellipse Width="120" Height="120" 
+                                     Stroke="#2C2D3A" 
+                                     StrokeThickness="12"/>
+                            <Ellipse Width="120" Height="120" 
+                                     StrokeThickness="12"
+                                     StrokeDashArray="376.99">
+                                <Ellipse.Stroke>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#6C5CE7" Offset="0"/>
+                                        <GradientStop Color="#00FFFF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Stroke>
+                                <Ellipse.Effect>
+                                    <DropShadowEffect Color="#6C5CE7" BlurRadius="15" ShadowDepth="0"/>
+                                </Ellipse.Effect>
+                            </Ellipse>
+
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CpuUsage, StringFormat='{}{0:0}%'}"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="White"/>
+                                <TextBlock Text="Usage" 
+                                           Foreground="#888888" 
+                                           FontSize="12" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 💾 RAM CARD -->
+                <Border Grid.Column="1" Style="{StaticResource TileStyle}" Margin="5,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="💾" FontSize="28" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="MEMORY" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding RamUsageText}" 
+                                           Foreground="#888888" 
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Grid Height="120" Margin="0,10,0,15">
+                            <Ellipse Width="120" Height="120" 
+                                     Stroke="#2C2D3A" 
+                                     StrokeThickness="12"/>
+                            <Ellipse Width="120" Height="120" 
+                                     StrokeThickness="12"
+                                     StrokeDashArray="376.99">
+                                <Ellipse.Stroke>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#FF6B6B" Offset="0"/>
+                                        <GradientStop Color="#FFD93D" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Stroke>
+                                <Ellipse.Effect>
+                                    <DropShadowEffect Color="#FF6B6B" BlurRadius="15" ShadowDepth="0"/>
+                                </Ellipse.Effect>
+                            </Ellipse>
+
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding RamUsagePercent, StringFormat='{}{0:0}%'}"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="White"/>
+                                <TextBlock Text="Used" 
+                                           Foreground="#888888" 
+                                           FontSize="12" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 💿 DISK CARD -->
+                <Border Grid.Column="2" Style="{StaticResource TileStyle}" Margin="10,0,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="💿" FontSize="28" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="DISK (C:)" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding DiskUsageText}" 
+                                           Foreground="#888888" 
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Grid Height="120" Margin="0,10,0,15">
+                            <Ellipse Width="120" Height="120" 
+                                     Stroke="#2C2D3A" 
+                                     StrokeThickness="12"/>
+                            <Ellipse Width="120" Height="120" 
+                                     StrokeThickness="12"
+                                     StrokeDashArray="376.99">
+                                <Ellipse.Stroke>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#4ECDC4" Offset="0"/>
+                                        <GradientStop Color="#44A08D" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Stroke>
+                                <Ellipse.Effect>
+                                    <DropShadowEffect Color="#4ECDC4" BlurRadius="15" ShadowDepth="0"/>
+                                </Ellipse.Effect>
+                            </Ellipse>
+
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DiskUsagePercent, StringFormat='{}{0:0}%'}"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="White"/>
+                                <TextBlock Text="Used" 
+                                           Foreground="#888888" 
+                                           FontSize="12" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 🚀 QUICK ACTIONS -->
+            <Border Grid.Row="2" Style="{StaticResource TileStyle}" Margin="0,0,0,25">
+                <StackPanel>
+                    <TextBlock FontSize="24" FontWeight="Bold" Margin="0,0,0,20">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#6C5CE7" Offset="0"/>
+                                <GradientStop Color="#00FFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                        ⚡ QUICK ACTIONS
+                    </TextBlock>
+
+                    <UniformGrid Rows="1" Columns="3">
+                        <!-- Quick Clean -->
+                        <Button Style="{StaticResource ModernButtonStyle}"
+                                Command="{Binding QuickCleanCommand}"
+                                Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="🧹" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock Text="QUICK CLEAN" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Free up disk space" FontSize="11" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Quick Boost -->
+                        <Button Style="{StaticResource ModernButtonStyle}"
+                                Command="{Binding QuickBoostCommand}"
+                                Margin="5,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FF6B6B" Offset="0"/>
+                                    <GradientStop Color="#FFD93D" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <StackPanel>
+                                <TextBlock Text="⚡" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock Text="QUICK BOOST" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Optimize memory" FontSize="11" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Full Optimize -->
+                        <Button Style="{StaticResource ModernButtonStyle}"
+                                Command="{Binding QuickOptimizeCommand}"
+                                Margin="10,0,0,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#4ECDC4" Offset="0"/>
+                                    <GradientStop Color="#44A08D" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <StackPanel>
+                                <TextBlock Text="🔥" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                                <TextBlock Text="FULL OPTIMIZE" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Complete system tune" FontSize="11" Foreground="#CCCCCC" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- 📊 STATUS BAR -->
+            <Border Grid.Row="3" Style="{StaticResource TileStyle}">
+                <StackPanel>
+                    <TextBlock Text="📊 SYSTEM STATUS" 
+                               FontSize="20" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               Margin="0,0,0,15"/>
+
+                    <Border Background="#1C1C1E" 
+                            CornerRadius="10" 
+                            Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       FontSize="16"
+                                       Foreground="#4ECDC4"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"/>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+                                <Border Background="#2C2D3A" CornerRadius="8" Padding="12,8" Margin="0,0,10,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🚀" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Startup Items:" Foreground="#888888" FontSize="13" Margin="0,0,5,0"/>
+                                        <TextBlock Text="{Binding StartupItemsCount}" Foreground="White" FontSize="13" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#2C2D3A" CornerRadius="8" Padding="12,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✓" FontSize="16" Margin="0,0,8,0" Foreground="#4ECDC4"/>
+                                        <TextBlock Text="System running normally" Foreground="#4ECDC4" FontSize="13" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
